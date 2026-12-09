@@ -1,4 +1,5 @@
 {
+<<<<<<< HEAD
   "extends": "expo/tsconfig.base",
   "compilerOptions": {
     "strict": true,
@@ -14,4 +15,8 @@
     ".expo/types/**/*.ts",
     "expo-env.d.ts"
   ]
+=======
+  "compilerOptions": {},
+  "extends": "expo/tsconfig.base"
+>>>>>>> 2634693065e6c4e407443a7cc1fb8fdae8489214
 }
