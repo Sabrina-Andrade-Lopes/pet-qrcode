@@ -1,5 +1,4 @@
 {
-<<<<<<< HEAD
   "name": "pet-qrcode",
   "main": "expo-router/entry",
   "version": "1.0.0",
@@ -13,6 +12,7 @@
   },
   "dependencies": {
     "@expo/vector-icons": "^15.0.3",
+    "@react-native-async-storage/async-storage": "2.2.0",
     "@react-native-picker/picker": "^2.11.4",
     "@react-navigation/bottom-tabs": "^7.4.0",
     "@react-navigation/elements": "^2.6.3",
@@ -49,15 +49,4 @@
     "typescript": "~5.9.2"
   },
   "private": true
-=======
-  "dependencies": {
-    "@react-native-async-storage/async-storage": "^3.1.0",
-    "expo-barcode-scanner": "^13.0.1",
-    "react-native-qrcode-svg": "^6.3.21"
-  },
-  "devDependencies": {
-    "@types/react": "~19.2.14",
-    "typescript": "~6.0.3"
-  }
->>>>>>> 2634693065e6c4e407443a7cc1fb8fdae8489214
 }
