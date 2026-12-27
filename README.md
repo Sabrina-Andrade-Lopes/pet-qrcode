@@ -1,50 +1,66 @@
-# Welcome to your Expo app 👋
+# 🐾 Pet QR Code
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplicativo para cadastrar os dados de um pet e do seu tutor e gerar um QR Code com essas informações, para ajudar a identificar o animal caso ele se perca.
 
-## Get started
+Projeto desenvolvido como trabalho da faculdade por **Sabrina Andrade Lopes**.
 
-1. Install dependencies
+## Funcionalidades
 
-   ```bash
-   npm install
-   ```
+- Tema claro e escuro
+- Seleção do tipo de animal: cachorro, gato, coelho, pássaro, hamster ou outro
+- Cadastro do pet: nome, idade, vacinas e raça
+- Cadastro do tutor: nome, idade, telefone e endereço
+- Geração do QR Code com os dados preenchidos
 
-2. Start the app
+## Tecnologias
 
-   ```bash
-   npx expo start
-   ```
+- React Native
+- Expo (SDK 58)
+- Expo Router
+- TypeScript
+- react-native-qrcode-svg
 
-In the output, you'll find options to open the app in a
+## Como executar
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+É necessário ter o [Node.js](https://nodejs.org) (versão LTS) e o [Git](https://git-scm.com) instalados.
 
 ```bash
-npm run reset-project
+git clone https://github.com/Sabrina-Andrade-Lopes/pet-qrcode.git
+cd pet-qrcode
+npm install
+npx expo start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Depois, escaneie o código exibido no terminal com o aplicativo **Expo Go** no celular (versão compatível com o SDK 58). Para abrir no navegador, pressione `w`.
 
-## Learn more
+## Como usar
 
-To learn more about developing your project with Expo, look at the following resources:
+1. Escolha o tema claro ou escuro.
+2. Selecione o tipo de animal.
+3. Preencha os dados do pet e do tutor.
+4. Toque em **Gerar QR Code**.
+5. Leia o código com a câmera de um celular para ver as informações.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Estrutura principal
 
-## Join the community
+| Arquivo | O que faz |
+|---|---|
+| `app/(tabs)/index.tsx` | Tela de cadastro, seleção do animal e geração do QR Code |
+| `app/(tabs)/explore.tsx` | Tela do leitor de QR Code (em desenvolvimento) |
+| `app/(tabs)/_layout.tsx` | Menu de abas |
+| `app/_layout.tsx` | Estrutura geral e aplicação do tema |
+| `contexts/ThemeContext.tsx` | Controle do tema claro e escuro |
 
-Join our community of developers creating universal apps.
+## Limitações atuais
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- Os dados não são salvos: ao fechar o aplicativo, o formulário é apagado.
+- A leitura de QR Code dentro do aplicativo ainda não foi implementada.
+- Os campos não têm validação.
+- Qualquer pessoa que ler o QR Code verá os dados do tutor, como telefone e endereço.
+
+## Melhorias futuras
+
+- Leitor de QR Code no próprio aplicativo
+- Armazenamento dos cadastros
+- Validação dos campos
+- Proteção dos dados pessoais
