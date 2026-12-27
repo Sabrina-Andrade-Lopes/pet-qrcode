@@ -11,6 +11,7 @@ export function ThemeProviderContext({
   children,
 }: {
   children: React.ReactNode;
+// ----####---- INICIO: Configuração do contexto de tema ----####----
 }) {
   const [theme, setTheme] = useState<"light" | "dark">("light");
 
@@ -20,7 +21,7 @@ export function ThemeProviderContext({
     </ThemeContext.Provider>
   );
 }
-
+// ----####---- FIM: Configuração do contexto de tema ----####----
 export function useAppTheme() {
   const context = useContext(ThemeContext);
 

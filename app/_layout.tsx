@@ -35,7 +35,7 @@ function NavegacaoPrincipal() {
     </ThemeProvider>
   );
 }
-
+// ----####---- INICIO: Configuração do contexto de tema ----####----
 export default function RootLayout() {
   return (
     <ThemeProviderContext>
@@ -43,3 +43,4 @@ export default function RootLayout() {
     </ThemeProviderContext>
   );
 }
+// ----####---- FIM: Configuração do contexto de tema ----####----

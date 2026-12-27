@@ -12,14 +12,19 @@ import {
 } from "react-native";
 
 import { useAppTheme } from "@/contexts/ThemeContext";
+
+// ----####---- BIBLIOTECA --> Tranformar texto em QRCODE ----####----
 import QRCode from "react-native-qrcode-svg";
 
 export default function HomeScreen() {
+
+// ----####---- INICIO: Configuração do contexto de tema ----####----
   const { theme, setTheme } = useAppTheme();
 
   const escuro = theme === "dark";
   const cores = escuro ? coresEscuras : coresClaras;
   const styles = criarEstilos(cores);
+// ----####---- FIM: Configuração do contexto de tema ----####----
 
   const [animal, setAnimal] = useState("Cachorro");
 
@@ -39,6 +44,7 @@ export default function HomeScreen() {
     return texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   }
 
+// ----####---- INICIO: FUNCAO GERAR QRCODE ----####----
   function gerarQRCode() {
     const idPet = Date.now();
 
@@ -61,6 +67,7 @@ Endereco: ${removerAcentos(endereco)}
 
     setQrValue(dados);
   }
+// ----####---- FIM: FUNCAO GERAR QRCODE ----####----
 
   return (
     <KeyboardAvoidingView
@@ -74,6 +81,7 @@ Endereco: ${removerAcentos(endereco)}
       >
         <Text style={styles.titulo}>Cadastro do Pet</Text>
 
+        {/* ----####---- INICIO: Configuração do contexto de tema ----####---- */}
         {/* BOTÃO DE ALTERAÇÃO DO TEMA */}
         <TouchableOpacity
           style={styles.botaoTema}
@@ -83,7 +91,9 @@ Endereco: ${removerAcentos(endereco)}
             {escuro ? "☀️ Tema claro" : "🌙 Tema escuro"}
           </Text>
         </TouchableOpacity>
+        {/* ----####---- FIM: Configuração do contexto de tema ----####---- */}
 
+        {/* ----####---- INICIO: Configuração do animal ----####---- */}
         <Text style={styles.label}>Animal</Text>
 
         <View style={styles.animaisContainer}>
@@ -109,6 +119,7 @@ Endereco: ${removerAcentos(endereco)}
             ),
           )}
         </View>
+        {/* ----####---- FIM: Configuração do animal ----####---- */}
 
         <Text style={styles.label}>Nome do Pet</Text>
 
@@ -194,10 +205,11 @@ Endereco: ${removerAcentos(endereco)}
           placeholder="Endereço completo"
           placeholderTextColor={cores.placeholder}
         />
-
+        {/* ----####---- INICIO: Botao gerar QRCODE ----####---- */}
         <TouchableOpacity style={styles.botao} onPress={gerarQRCode}>
           <Text style={styles.textoBotao}>Gerar QR Code</Text>
         </TouchableOpacity>
+        {/* ----####---- FIM: Botao gerar QRCODE ----####---- */}
 
         {qrValue !== "" && (
           <View style={styles.qrContainer}>
@@ -216,6 +228,8 @@ Endereco: ${removerAcentos(endereco)}
     </KeyboardAvoidingView>
   );
 }
+
+// ----####---- INICIO: Configuração do contexto de tema ----####----
 
 // CORES DO TEMA CLARO
 const coresClaras = {
@@ -238,6 +252,7 @@ const coresEscuras = {
   azul: "#64B5F6",
   branco: "#FFFFFF",
 };
+// ----####---- FIM: Configuração do contexto de tema ----####----
 
 // ESTILOS DA TELA
 function criarEstilos(cores: typeof coresClaras | typeof coresEscuras) {
@@ -302,6 +317,7 @@ function criarEstilos(cores: typeof coresClaras | typeof coresEscuras) {
       marginBottom: 10,
     },
 
+    // ----####---- INICIO: Estilos dos botões do animal ----####----
     animalBotao: {
       borderWidth: 1,
       borderColor: cores.azul,
@@ -309,7 +325,6 @@ function criarEstilos(cores: typeof coresClaras | typeof coresEscuras) {
       paddingHorizontal: 15,
       paddingVertical: 10,
     },
-
     animalSelecionado: {
       backgroundColor: cores.azul,
     },
@@ -322,6 +337,7 @@ function criarEstilos(cores: typeof coresClaras | typeof coresEscuras) {
     animalTextoSelecionado: {
       color: cores.branco,
     },
+    // ----####---- FIM: Estilos dos botões do animal ----####----
 
     botao: {
       backgroundColor: cores.azul,
