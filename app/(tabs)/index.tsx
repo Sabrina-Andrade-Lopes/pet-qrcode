@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 
 import {
   KeyboardAvoidingView,
@@ -348,7 +348,7 @@ function criarEstilos(cores: typeof coresClaras | typeof coresEscuras) {
     },
 
     info: {
-      color: cores.texto,
+      color: "#222222",
       marginTop: 15,
       fontSize: 16,
       fontWeight: "bold",
