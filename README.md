@@ -54,13 +54,9 @@ Depois, escaneie o código exibido no terminal com o aplicativo **Expo Go** no c
 ## Limitações atuais
 
 - Os dados não são salvos: ao fechar o aplicativo, o formulário é apagado.
-- A leitura de QR Code dentro do aplicativo ainda não foi implementada.
 - Os campos não têm validação.
-- Qualquer pessoa que ler o QR Code verá os dados do tutor, como telefone e endereço.
 
 ## Melhorias futuras
 
 - Leitor de QR Code no próprio aplicativo
 - Armazenamento dos cadastros
-- Validação dos campos
-- Proteção dos dados pessoais
